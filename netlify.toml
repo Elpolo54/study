@@ -1,0 +1,11 @@
+# Netlify: builds the site and deploys the functions in netlify/functions
+# (live stays with LiteAPI, live flights with Duffel). Set LITEAPI_KEY and DUFFEL_TOKEN
+# in Site configuration > Environment variables. Drag-and-drop deploys do not run functions:
+# connect a Git repository or use `netlify deploy --prod`.
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
